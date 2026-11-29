@@ -33,21 +33,19 @@ export function Navbar() {
     <header className="fixed top-3 sm:top-5 left-0 right-0 z-50 px-4 sm:px-6 lg:px-8 pointer-events-none">
       <nav
         className={cn(
-          "pointer-events-auto mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-2.5 rounded-full transition-all duration-300 glass-border-gold",
+          "pointer-events-auto mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 py-2.5 rounded-full transition-all duration-300",
           scrolled ? "glass-nav-scrolled" : "glass-nav"
         )}
       >
-        {/* Brand Logo with Prominent UniCon Crest */}
-        <Link href="/" className="group flex items-center gap-3 shrink-0">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cream/95 flex items-center justify-center p-1.5 shadow-sm transition-transform duration-300 group-hover:scale-105">
-            <Image
-              src="/images/logos/UniCon.svg"
-              alt="UniCon Crest"
-              width={36}
-              height={30}
-              className="w-full h-full object-contain"
-            />
-          </div>
+        {/* Brand Logo with Raw UniCon Crest */}
+        <Link href="/" className="group flex items-center gap-3 shrink-0 pl-1">
+          <Image
+            src="/images/logos/UniCon.svg"
+            alt="UniCon Crest"
+            width={40}
+            height={33}
+            className="h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          />
           <div className="flex flex-col leading-none">
             <span className="font-display text-xl sm:text-2xl font-medium text-cream-light tracking-wide group-hover:text-gold-light transition-colors">
               {siteConfig.event.name}
@@ -70,14 +68,14 @@ export function Navbar() {
                   "font-sans text-xs uppercase tracking-wider transition-colors relative py-1.5",
                   isActive
                     ? "text-gold-light font-semibold"
-                    : "text-cream-light/90 hover:text-cream-light"
+                    : "text-cream/85 hover:text-cream-light"
                 )}
               >
                 {link.label}
                 {isActive && (
                   <motion.div
                     layoutId="activeNavIndicator"
-                    className="absolute -bottom-0.5 left-0 right-0 h-[2px] bg-gold rounded-full shadow-[0_0_8px_rgba(201,168,76,0.7)]"
+                    className="absolute -bottom-0.5 left-0 right-0 h-[2px] bg-gold rounded-full"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -98,7 +96,7 @@ export function Navbar() {
         {/* Mobile Hamburger Toggle Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-cream-light p-2 rounded-full hover:bg-cream/15 transition-colors focus:outline-none"
+          className="md:hidden text-cream p-2 rounded-full hover:bg-cream/15 transition-colors focus:outline-none"
           aria-label="Toggle navigation menu"
         >
           {isOpen ? <X size={22} /> : <Menu size={22} />}
@@ -113,7 +111,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto md:hidden mx-auto max-w-6xl mt-2 rounded-3xl glass-nav-scrolled glass-border-gold px-6 py-5"
+            className="pointer-events-auto md:hidden mx-auto max-w-6xl mt-2 rounded-3xl glass-nav-scrolled px-6 py-5"
           >
             <div className="flex flex-col gap-3">
               {navLinks.map((link) => {
@@ -127,7 +125,7 @@ export function Navbar() {
                       "font-sans text-sm uppercase tracking-wider py-1.5 transition-colors",
                       isActive
                         ? "text-gold-light font-semibold"
-                        : "text-cream-light/90 hover:text-cream-light"
+                        : "text-cream/85 hover:text-cream-light"
                     )}
                   >
                     {link.label}
