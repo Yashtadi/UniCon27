@@ -138,26 +138,31 @@ export default async function PostDetailPage({ params }: PostPageProps) {
 
   return (
     <main className="min-h-screen bg-cream">
-      {/* Article Header */}
-      <section className="bg-[radial-gradient(ellipse_at_top,_#5B7248_0%,_#3B4D30_60%,_#2E3D26_100%)] text-cream-light pt-36 pb-16 px-6 border-b border-gold/20">
-        <div className="mx-auto max-w-3xl">
+      {/* Article Header Matching Hero Gradient + Texture */}
+      <section className="relative bg-[radial-gradient(ellipse_at_top,_#636B33_0%,_#434A21_55%,_#2C331A_100%)] text-cream pt-36 pb-16 px-6 border-b border-gold/20 overflow-hidden">
+        <div
+          className="absolute inset-0 tactile-grain pointer-events-none"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 mx-auto max-w-3xl">
           <Link
             href="/posts"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gold-light hover:text-cream-light transition-colors mb-8"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gold-light hover:text-cream transition-colors mb-8"
           >
             <ArrowLeft size={14} />
             <span>Back to all briefings</span>
           </Link>
 
-          <span className="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-forest-dark/50 border border-gold/40 text-gold-light inline-block mb-4">
+          <span className="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-forest-dark/60 border border-gold/40 text-gold-light inline-block mb-4">
             {post.category}
           </span>
 
-          <h1 className="font-display text-4xl sm:text-6xl font-light text-cream-light leading-tight mb-6">
+          <h1 className="font-display text-4xl sm:text-6xl font-light text-cream leading-tight mb-6">
             {post.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs font-mono text-cream-light/85">
+          <div className="flex flex-wrap items-center gap-5 text-xs font-mono text-cream/90">
             <span className="inline-flex items-center gap-1.5">
               <User size={13} className="text-gold-light" />
               {post.author}
@@ -176,7 +181,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
 
       {/* Article Content */}
       <article className="py-16 px-6">
-        <div className="mx-auto max-w-3xl bg-cream-light rounded-3xl p-8 sm:p-12 border border-forest/15 shadow-xs">
+        <div className="mx-auto max-w-3xl bg-cream-light rounded-3xl p-8 sm:p-12 border border-forest/15 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.04),0px_3px_6px_-2px_rgba(30,33,20,0.07),0px_12px_20px_-8px_rgba(30,33,20,0.06)]">
           <MarkdownArticleBody content={post.content} />
         </div>
       </article>

@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, DM_Sans, DM_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import {
+  MotionProvider,
+  ScrollProgressBar,
+} from "@/components/motion/MotionPrimitives";
+import { DiplomaticEntranceProvider } from "@/components/motion/DiplomaticEntrance";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -57,9 +62,14 @@ export default function RootLayout({
         className="min-h-full flex flex-col bg-cream text-charcoal"
         suppressHydrationWarning
       >
-        <Navbar />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <MotionProvider>
+          <DiplomaticEntranceProvider>
+            <ScrollProgressBar />
+            <Navbar />
+            <div className="flex-1">{children}</div>
+            <Footer />
+          </DiplomaticEntranceProvider>
+        </MotionProvider>
       </body>
     </html>
   );

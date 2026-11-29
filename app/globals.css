@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 /* ============================================================
-   MUNSoc PESU-ECC × UniCon 27 — Design Tokens
-   Balanced Palette: Warm Cream Canvas + Deep Forest Green Accents
+   MUNSoc PESU-ECC × UniCon 2027 — Brand Design Tokens
+   Green: #636B33 | Cream: #F4E5C4 | Gold Accents
    ============================================================ */
 
 :root {
-  /* —— Forest Green Palette (Primary Anchors & Branding) —— */
-  --forest: #4A5E3A;
-  --forest-dark: #2E3D26;
-  --forest-light: #627A4E;
+  /* —— Olive & Forest Green Palette —— */
+  --forest: #636B33;
+  --forest-dark: #2E3417;
+  --forest-mid: #474F24;
+  --forest-light: #768040;
 
-  /* —— Warm Cream Palette (Primary Canvas & Readability) —— */
-  --cream: #EFE6D2;
-  --cream-light: #F6F0E2;
-  --cream-paper: #EAE0C8;
+  /* —— Warm Cream Palette —— */
+  --cream: #F4E5C4;
+  --cream-light: #FAF2DF;
+  --cream-paper: #EAD8B1;
 
-  /* —— Accents & Typography —— */
+  /* —— Gold & Typography Ink —— */
   --gold: #C9A84C;
-  --gold-light: #DFBF67;
-  --charcoal: #1E231B;
-  --charcoal-muted: #3F473B;
+  --gold-light: #E2C36B;
+  --charcoal: #1A1D11;
+  --charcoal-muted: #353A26;
 
   /* —— Semantic Mappings —— */
   --background: var(--cream);
@@ -31,6 +32,7 @@
 @theme inline {
   --color-forest: var(--forest);
   --color-forest-dark: var(--forest-dark);
+  --color-forest-mid: var(--forest-mid);
   --color-forest-light: var(--forest-light);
 
   --color-cream: var(--cream);
@@ -46,16 +48,18 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-display: var(--font-cormorant);
-  --font-body: var(--font-dm-sans);
-  --font-mono: var(--font-dm-mono);
+  /* Baginda (heading) & Silk Serif / Sabon (body) — fall back to DM Sans for crisp legibility until local font files are added */
+  --font-display: "Baginda", var(--font-cormorant), Georgia, serif;
+  --font-body: "Silk Serif", "Sabon", var(--font-dm-sans), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 }
 
 /* Base body styles */
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-body);
   overflow-x: hidden;
 }
 
@@ -68,4 +72,33 @@ html {
 ::selection {
   background-color: var(--gold);
   color: var(--forest-dark);
+}
+
+/* ============================================================
+   Glass Navbar & Tactile Editorial Utilities
+   ============================================================ */
+
+.glass-nav {
+  background-color: rgba(33, 39, 17, 0.42);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(244, 229, 196, 0.18);
+  box-shadow:
+    0 10px 30px rgba(15, 18, 7, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-nav-scrolled {
+  background-color: rgba(29, 34, 15, 0.84);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(244, 229, 196, 0.22);
+  box-shadow:
+    0 14px 38px rgba(12, 15, 6, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Fine tactile grain overlay for editorial surfaces */
+.tactile-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
 }

@@ -34,6 +34,12 @@ export const siteConfig = {
     },
   },
 
+  // Delegate Resources (Google Drive & Policy Links)
+  resources: {
+    backgroundGuidesUrl: "", // Paste your Google Drive folder URL for committee background guides
+    equityPolicyUrl: "", // Paste your Equity & Conduct Policy PDF / Drive URL
+  },
+
   // Registration Settings (Approach 1: Direct link to Razorpay Payment Page)
   registration: {
     isOpen: false, // Set to true when registrations go live
