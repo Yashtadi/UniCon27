@@ -10,9 +10,11 @@ build/
 .turbo/
 .vercel/
 
-# Design references & large assets (keep out of Git history)
+# Design references & local agent files (keep out of Git history)
 old_website_ss/
 new_website_reference_design/
+.agents/
+GEMINI.md
 
 # Security: Environment Variables & Secrets
 .env
