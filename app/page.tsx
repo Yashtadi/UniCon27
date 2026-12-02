@@ -9,29 +9,14 @@ import { VenueSection } from "@/components/unicon/VenueSection";
 
 export default function UniConHomePage() {
   return (
-    <main className="min-h-screen">
-      {/* 1. Hero with poster aesthetics & live countdown */}
+    <main id="main" tabIndex={-1} className="min-h-screen">
       <HeroSection />
-
-      {/* 2. Conference Overview Stats */}
       <ConferenceOverview />
-
-      {/* 3. The 6 Committees */}
       <CommitteesSection />
-
-      {/* 4. The Conference Secretariat */}
       <SecretariatSection />
-
-      {/* 5. Attire Protocols & Schedule Status */}
       <ScheduleAttireSection />
-
-      {/* 6. Delegate Manuals & Equity Resources */}
       <ResourcesSection />
-
-      {/* 7. Registration Options (Approach 1) */}
       <RegistrationSection />
-
-      {/* 8. Official Venue & Directions */}
       <VenueSection />
     </main>
   );

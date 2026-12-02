@@ -1,103 +1,124 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Clock, AlertCircle } from "lucide-react";
+import { useState } from "react";
 import { siteConfig } from "@/data/config";
-import {
-  EDITORIAL_EASE,
-  StaggeredHeadline,
-} from "@/components/motion/MotionPrimitives";
 
 const days = [
   {
-    index: "01",
-    date: "Saturday • February 6, 2027",
-    title: "Day One",
+    id: "day1",
+    num: "Day 01",
+    date: siteConfig.event.dates.startDate,
     attire: siteConfig.event.dressCode.day1,
-    description:
-      "Traditional formal attire including Kurtas, Sarees, Bandhgalas, or formal Indian ethnic wear.",
-    reporting: "08:30 AM IST",
+    summary:
+      "Delegations convene at Electronic City Campus in formal Indian wear for check-in, the opening gavel, and initial bloc negotiations.",
+    blocks: [
+      { time: "08:30 IST", item: "Check-in and Credentials Verification" },
+      { time: "09:30 IST", item: "Opening Ceremony and Keynote" },
+      { time: "11:00 IST", item: "Committee Sessions I and II" },
+      { time: "17:00 IST", item: "Crisis Communiqué Filing and Adjourn" },
+    ],
   },
   {
-    index: "02",
-    date: "Sunday • February 7, 2027",
-    title: "Day Two",
+    id: "day2",
+    num: "Day 02",
+    date: siteConfig.event.dates.endDate,
     attire: siteConfig.event.dressCode.day2,
-    description:
-      "Formal western suits, blazers, formal trousers, formal shirts, ties, and business formals.",
-    reporting: "08:30 AM IST",
+    summary:
+      "Full business attire across working paper amendments, voting bloc procedures, and the closing Valedictory ceremony.",
+    blocks: [
+      { time: "09:00 IST", item: "Council Roll Call and Working Papers" },
+      { time: "11:30 IST", item: "Draft Resolution Amendments" },
+      { time: "14:30 IST", item: "Voting Procedure and Closure of Debate" },
+      { time: "17:00 IST", item: "Valedictory, Gavels, and Prize Distribution" },
+    ],
   },
-];
+] as const;
 
 export function ScheduleAttireSection() {
-  return (
-    <section className="py-24 px-6 bg-cream-light border-b border-forest/15">
-      <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        {/* Left Sticky Editorial Column */}
-        <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
-          <span className="text-forest font-mono text-xs uppercase tracking-[0.3em] block font-semibold">
-            Protocols &amp; Schedule
-          </span>
-          <StaggeredHeadline
-            text="Attire & Itinerary"
-            className="font-display text-4xl sm:text-6xl text-forest-dark font-light leading-[1.05]"
-          />
-          <p className="font-body text-charcoal-muted text-sm sm:text-base leading-relaxed">
-            UniCon observes distinct diplomatic dress codes across both days of the conference.
-          </p>
+  const [activeId, setActiveId] = useState<"day1" | "day2">("day1");
+  const current = days.find((d) => d.id === activeId) ?? days[0];
 
-          {/* Integrated 48h Timeline Note */}
-          <div className="pt-4">
-            <div className="rounded-2xl bg-cream p-5 border-l-4 border-forest flex items-start gap-3.5">
-              <AlertCircle size={18} className="text-forest shrink-0 mt-0.5" />
-              <div className="space-y-1">
-                <span className="font-mono text-[11px] text-forest-dark uppercase tracking-wider font-semibold block">
-                  Itinerary Status
-                </span>
-                <p className="font-body text-xs sm:text-sm text-charcoal-muted leading-relaxed">
-                  Full session timings, ceremony schedules, and meals breakdown release{" "}
-                  <strong className="text-charcoal font-semibold">48 hours prior</strong>{" "}
-                  to conference commencement.
-                </p>
-              </div>
-            </div>
+  return (
+    <section
+      id="protocol"
+      aria-labelledby="protocol-heading"
+      className="py-24 sm:py-32 px-6 sm:px-10 border-b border-[rgba(242,236,220,0.14)]"
+    >
+      <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        {/* Left Day Switcher & Attire Directive */}
+        <div className="lg:col-span-5 space-y-8">
+          <div className="space-y-3">
+            <span className="font-mono text-xs uppercase tracking-[0.26em] text-[#D6A94F] block">
+              Conference Protocol
+            </span>
+            <h2
+              id="protocol-heading"
+              data-split="words"
+              className="type-h2 font-display text-[#F2ECDC]"
+            >
+              Two Days. Strict Decorum.
+            </h2>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Conference schedule day toggle"
+            className="inline-flex rounded-full border border-[rgba(242,236,220,0.18)] p-1.5 bg-[rgba(17,22,11,0.5)]"
+          >
+            {days.map((d) => {
+              const selected = d.id === activeId;
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveId(d.id)}
+                  className={`px-5 py-2.5 min-h-[40px] rounded-full font-mono text-xs uppercase tracking-[0.16em] transition-all duration-200 cursor-pointer ${
+                    selected
+                      ? "bg-[#D6A94F] text-[#11160B] font-medium hover:bg-[#E8C574] hover:-translate-y-0.5"
+                      : "text-[#B9B29F] hover:text-[#F2ECDC] hover:bg-[rgba(242,236,220,0.08)]"
+                  }`}
+                >
+                  {d.num}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="space-y-3 pt-2 border-t border-[rgba(242,236,220,0.14)]">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#B9B29F] block">
+              {current.date}
+            </span>
+            <p className="font-display text-3xl sm:text-4xl text-[#D6A94F]">
+              {current.attire}
+            </p>
+            <p className="font-sans text-sm sm:text-base text-[#B9B29F] leading-relaxed">
+              {current.summary}
+            </p>
           </div>
         </div>
 
-        {/* Right Editorial Ledger Rows (No Identical Card Boxes) */}
-        <div className="lg:col-span-7 divide-y divide-forest/20 border-t border-b border-forest/20">
-          {days.map((day, idx) => (
-            <motion.div
-              key={day.index}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55, delay: idx * 0.08, ease: EDITORIAL_EASE }}
-              className="py-8 sm:py-10 flex flex-col sm:flex-row sm:items-start justify-between gap-6"
+        {/* Right Timeline Matrix */}
+        <div className="lg:col-span-7 border-t border-[rgba(242,236,220,0.16)] divide-y divide-[rgba(242,236,220,0.16)]">
+          {current.blocks.map((block) => (
+            <div
+              key={`${current.id}-${block.time}`}
+              className="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6 group transition-transform duration-300 hover:translate-x-1.5"
             >
-              <div className="flex items-baseline gap-5">
-                <span className="font-display text-3xl sm:text-4xl font-light text-forest">
-                  {day.index}
-                </span>
-                <div className="space-y-2 max-w-md">
-                  <span className="font-mono text-xs text-forest uppercase tracking-wider block font-medium">
-                    {day.date}
-                  </span>
-                  <h3 className="font-display text-3xl sm:text-4xl font-semibold text-forest-dark">
-                    {day.title} — {day.attire}
-                  </h3>
-                  <p className="font-body text-sm text-charcoal-muted leading-relaxed">
-                    {day.description}
-                  </p>
-                </div>
-              </div>
-
-              <div className="inline-flex items-center gap-1.5 font-mono text-xs text-forest-dark bg-cream px-3.5 py-1.5 rounded-full border border-forest/15 shrink-0 self-start">
-                <Clock size={13} className="text-forest" />
-                <span>{day.reporting}</span>
-              </div>
-            </motion.div>
+              <span className="t-num font-mono text-xs uppercase tracking-[0.2em] text-[#D6A94F] shrink-0">
+                {block.time}
+              </span>
+              <span className="font-display text-2xl sm:text-3xl text-[#F2ECDC] group-hover:text-[#E8C574] transition-colors">
+                {block.item}
+              </span>
+            </div>
           ))}
+
+          <div className="py-5 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#B9B29F]">
+            <span>Committee-wise exact break timings circulate with Study Guides.</span>
+            <span className="text-[#D6A94F]">Protocol Active</span>
+          </div>
         </div>
       </div>
     </section>

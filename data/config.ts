@@ -1,5 +1,5 @@
 /**
- * data/config.ts — Central site configuration.
+ * data/config.ts - Central site configuration.
  * Change dates, venue, or links here and they update across all pages automatically.
  */
 

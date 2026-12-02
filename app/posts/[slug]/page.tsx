@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
+import { OrbitalAstrolabe } from "@/components/ui/OrbitalAstrolabe";
 import type { ReactNode } from "react";
 
 interface PostPageProps {
@@ -22,8 +23,13 @@ export async function generateMetadata({
     return { title: "Article Not Found" };
   }
   return {
-    title: post.title,
+    title: {
+      absolute: post.title,
+    },
     description: post.excerpt,
+    alternates: {
+      canonical: `/posts/${post.slug}`,
+    },
   };
 }
 
@@ -43,7 +49,7 @@ function renderInlineFormatting(text: string): ReactNode[] {
   return tokens.map((token, idx) => {
     if (token.startsWith("**") && token.endsWith("**")) {
       return (
-        <strong key={idx} className="font-semibold text-forest-dark">
+        <strong key={idx} className="font-semibold text-[#14190D]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -63,7 +69,7 @@ function MarkdownArticleBody({ content }: { content: string }) {
   const blocks = content.split(/\r?\n\r?\n+/);
 
   return (
-    <div className="space-y-6 font-body text-base text-charcoal leading-relaxed">
+    <div className="space-y-6 font-sans text-base sm:text-lg text-[#464D38] leading-[1.72]">
       {blocks.map((block, index) => {
         const trimmed = block.trim();
         if (!trimmed) return null;
@@ -72,7 +78,7 @@ function MarkdownArticleBody({ content }: { content: string }) {
           return (
             <h2
               key={index}
-              className="font-display text-3xl sm:text-4xl font-medium text-forest-dark pt-4"
+              className="font-display text-3xl sm:text-4xl text-[#14190D] pt-6 leading-tight"
             >
               {trimmed.slice(3)}
             </h2>
@@ -83,7 +89,7 @@ function MarkdownArticleBody({ content }: { content: string }) {
           return (
             <h3
               key={index}
-              className="font-display text-2xl font-medium text-forest-dark pt-2"
+              className="font-display text-2xl text-[#3E481A] pt-3 leading-snug"
             >
               {trimmed.slice(4)}
             </h3>
@@ -98,7 +104,7 @@ function MarkdownArticleBody({ content }: { content: string }) {
           return (
             <blockquote
               key={index}
-              className="border-l-4 border-gold bg-cream-paper px-6 py-4 rounded-r-2xl font-display text-xl sm:text-2xl italic text-forest-dark"
+              className="border-l-2 border-[#3E481A] pl-6 py-2 font-display text-xl sm:text-2xl italic text-[#14190D] leading-relaxed"
             >
               {renderInlineFormatting(quoteText)}
             </blockquote>
@@ -108,9 +114,12 @@ function MarkdownArticleBody({ content }: { content: string }) {
         const lines = trimmed.split(/\r?\n/);
         if (lines.every((line) => line.trim().startsWith("- "))) {
           return (
-            <ul key={index} className="space-y-2.5 pl-5 list-disc marker:text-forest">
+            <ul
+              key={index}
+              className="space-y-3 pl-5 list-disc marker:text-[#3E481A]"
+            >
               {lines.map((line, liIdx) => (
-                <li key={liIdx} className="text-charcoal-muted leading-relaxed">
+                <li key={liIdx} className="text-[#464D38] leading-relaxed">
                   {renderInlineFormatting(line.trim().slice(2))}
                 </li>
               ))}
@@ -119,7 +128,7 @@ function MarkdownArticleBody({ content }: { content: string }) {
         }
 
         return (
-          <p key={index} className="text-charcoal-muted leading-relaxed">
+          <p key={index} className="text-[#464D38] leading-[1.72]">
             {renderInlineFormatting(trimmed)}
           </p>
         );
@@ -137,52 +146,92 @@ export default async function PostDetailPage({ params }: PostPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-cream">
-      {/* Article Header Matching Hero Gradient + Texture */}
-      <section className="relative bg-[radial-gradient(ellipse_at_top,_#636B33_0%,_#434A21_55%,_#2C331A_100%)] text-cream pt-36 pb-16 px-6 border-b border-gold/20 overflow-hidden">
-        <div
-          className="absolute inset-0 tactile-grain pointer-events-none"
-          aria-hidden="true"
-        />
+    <main id="main" tabIndex={-1} className="min-h-screen">
+      {/* Editorial Article Hero */}
+      <section className="pt-32 sm:pt-40 pb-14 px-6 sm:px-10">
+        <div className="mx-auto max-w-4xl space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href="/posts"
+              data-fill=""
+              className="btn btn--ghost !px-5 !py-2.5 !text-xs w-fit min-h-[42px]"
+            >
+              <span className="btn__fill" aria-hidden="true" />
+              <span className="btn__label">
+                <ArrowLeft size={14} />
+                <span>Back to Briefings</span>
+              </span>
+            </Link>
 
-        <div className="relative z-10 mx-auto max-w-3xl">
-          <Link
-            href="/posts"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gold-light hover:text-cream transition-colors mb-8"
-          >
-            <ArrowLeft size={14} />
-            <span>Back to all briefings</span>
-          </Link>
+            <span className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-[#D6A94F]">
+              <span
+                aria-hidden="true"
+                className="w-1.5 h-1.5 rotate-45 bg-[#D6A94F] shrink-0"
+              />
+              <span>{post.category}</span>
+            </span>
+          </div>
 
-          <span className="font-mono text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-forest-dark/60 border border-gold/40 text-gold-light inline-block mb-4">
-            {post.category}
-          </span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <h1 className="font-display text-4xl sm:text-6xl leading-[1.02] tracking-[-0.025em] text-[#F2ECDC]">
+              {post.title}
+            </h1>
+            <OrbitalAstrolabe className="hidden sm:block" />
+          </div>
 
-          <h1 className="font-display text-4xl sm:text-6xl font-light text-cream leading-tight mb-6">
-            {post.title}
-          </h1>
-
-          <div className="flex flex-wrap items-center gap-5 text-xs font-mono text-cream/90">
-            <span className="inline-flex items-center gap-1.5">
-              <User size={13} className="text-gold-light" />
+          <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-[rgba(242,236,220,0.14)] font-mono text-xs text-[#B9B29F]">
+            <span className="inline-flex items-center gap-2">
+              <User size={13} className="text-[#D6A94F]" />
               {post.author}
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar size={13} className="text-gold-light" />
+            <span className="inline-flex items-center gap-2">
+              <Calendar size={13} className="text-[#D6A94F]" />
               {formatDate(post.date)}
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock size={13} className="text-gold-light" />
+            <span className="inline-flex items-center gap-2">
+              <Clock size={13} className="text-[#D6A94F]" />
               {post.readTime}
             </span>
           </div>
         </div>
       </section>
 
-      {/* Article Content */}
-      <article className="py-16 px-6">
-        <div className="mx-auto max-w-3xl bg-cream-light rounded-3xl p-8 sm:p-12 border border-forest/15 shadow-[0px_0px_0px_1px_rgba(0,0,0,0.04),0px_3px_6px_-2px_rgba(30,33,20,0.07),0px_12px_20px_-8px_rgba(30,33,20,0.06)]">
+      {/* Archival Parchment Long-Form Reader */}
+      <article
+        data-band="parchment"
+        className="py-16 sm:py-24 px-6 sm:px-10 border-t border-[rgba(20,25,13,0.14)]"
+      >
+        <div className="mx-auto max-w-3xl">
+          <p className="font-display text-xl sm:text-2xl text-[#14190D] leading-relaxed pb-8 mb-8 border-b border-[rgba(20,25,13,0.16)]">
+            {post.excerpt}
+          </p>
+
           <MarkdownArticleBody content={post.content} />
+
+          <div className="pt-12 mt-12 border-t border-[rgba(20,25,13,0.16)] flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href="/posts"
+              data-fill=""
+              className="btn btn--dark min-h-[44px]"
+            >
+              <span className="btn__fill" aria-hidden="true" />
+              <span className="btn__label">
+                <ArrowLeft size={14} />
+                <span>All Briefings</span>
+              </span>
+            </Link>
+
+            <Link
+              href="/#registration"
+              data-fill=""
+              className="btn btn--brass min-h-[44px]"
+            >
+              <span className="btn__fill" aria-hidden="true" />
+              <span className="btn__label">
+                <span>Reserve Delegate Seat</span>
+              </span>
+            </Link>
+          </div>
         </div>
       </article>
     </main>

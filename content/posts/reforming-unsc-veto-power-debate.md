@@ -7,7 +7,7 @@ readTime: "6 min read"
 excerpt: "Examining why calls from the Global South, the G4 nations, and Uniting for Consensus continue to collide over permanent membership and veto restraint."
 ---
 
-Few debates within the United Nations are as enduring — or as structurally deadlocked — as the reform of the Security Council. Designed in 1945 to reflect the post-war balance of power, the Council's fifteen-member architecture faces growing scrutiny over its representativeness and responsiveness.
+Few debates within the United Nations are as enduring, or as structurally deadlocked, as the reform of the Security Council. Designed in 1945 to reflect the post-war balance of power, the Council's fifteen-member architecture faces growing scrutiny over its representativeness and responsiveness.
 
 ## Why Reform Remains Elusive
 

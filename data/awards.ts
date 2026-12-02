@@ -32,8 +32,8 @@ export const awardsData: ConferenceAward[] = [
     conference: "BMSMUN Utsav Edition",
     edition: "2023 Edition",
     awards: [
-      { recipient: "Abhiram Dasika", award: "Special Mention 1" },
-      { recipient: "Nikhil Girish", award: "Special Mention 2" },
+      { recipient: "Abhiram Dasika", award: "Special Mention" },
+      { recipient: "Nikhil Girish", award: "Special Mention" },
     ],
   },
   {

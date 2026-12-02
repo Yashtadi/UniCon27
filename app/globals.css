@@ -1,104 +1,569 @@
 @import "tailwindcss";
 
 /* ============================================================
-   MUNSoc PESU-ECC × UniCon 2027 — Brand Design Tokens
-   Green: #636B33 | Cream: #F4E5C4 | Gold Accents
+   UniCon 2027 x MUNSoc PESU-ECC - Editorial Meridian Design System
+   Ground: Deep Cypress Obsidian (#11160B)
+   Surface Shift: Archival Ecru Parchment (#EDE6D3)
+   Accent: Burnished Brass (#D6A94F)
    ============================================================ */
 
 :root {
-  /* —— Olive & Forest Green Palette —— */
+  --bg: #11160B;
+  --bg-2: #192011;
+  --parchment: #EDE6D3;
+  --parchment-2: #E2D9C2;
+
+  --ink: #F2ECDC;
+  --ink-muted: #B9B29F;
+  --ink-dark: #14190D;
+  --ink-dark-muted: #464D38;
+
+  --brass: #D6A94F;
+  --brass-bright: #E8C574;
+  --moss: #3E481A;
+
+  --line: rgba(242, 236, 220, 0.14);
+  --line-dark: rgba(20, 25, 13, 0.14);
+
+  /* Legacy compatibility tokens */
   --forest: #636B33;
-  --forest-dark: #2E3417;
-  --forest-mid: #474F24;
-  --forest-light: #768040;
+  --forest-dark: #11160B;
+  --forest-mid: #3E481A;
+  --cream: #EDE6D3;
+  --cream-light: #F2ECDC;
+  --gold: #D6A94F;
+  --gold-light: #E8C574;
+  --charcoal: #14190D;
+  --charcoal-muted: #464D38;
 
-  /* —— Warm Cream Palette —— */
-  --cream: #F4E5C4;
-  --cream-light: #FAF2DF;
-  --cream-paper: #EAD8B1;
-
-  /* —— Gold & Typography Ink —— */
-  --gold: #C9A84C;
-  --gold-light: #E2C36B;
-  --charcoal: #1A1D11;
-  --charcoal-muted: #353A26;
-
-  /* —— Semantic Mappings —— */
-  --background: var(--cream);
-  --foreground: var(--charcoal);
+  /* Fluid Type Scale */
+  --t-hero: clamp(3.1rem, 7.6vw, 7.4rem);
+  --t-h2: clamp(2.15rem, 4.5vw, 4.3rem);
+  --t-h3: clamp(1.35rem, 2.2vw, 1.95rem);
+  --t-lead: clamp(1.05rem, 1.35vw, 1.32rem);
 }
 
-/* Register theme variables with Tailwind CSS v4 */
 @theme inline {
+  --color-obsidian: var(--bg);
+  --color-obsidian-2: var(--bg-2);
+  --color-parchment: var(--parchment);
+  --color-ivory: var(--ink);
+  --color-brass: var(--brass);
+  --color-brass-bright: var(--brass-bright);
+
   --color-forest: var(--forest);
   --color-forest-dark: var(--forest-dark);
   --color-forest-mid: var(--forest-mid);
-  --color-forest-light: var(--forest-light);
-
   --color-cream: var(--cream);
   --color-cream-light: var(--cream-light);
-  --color-cream-paper: var(--cream-paper);
-
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
-
   --color-charcoal: var(--charcoal);
   --color-charcoal-muted: var(--charcoal-muted);
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-
-  /* Baginda (heading) & Silk Serif / Sabon (body) — fall back to DM Sans for crisp legibility until local font files are added */
-  --font-display: "Baginda", var(--font-cormorant), Georgia, serif;
-  --font-body: "Silk Serif", "Sabon", var(--font-dm-sans), system-ui, sans-serif;
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-bodoni), Georgia, serif;
+  --font-body: var(--font-host), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-host), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 }
 
-/* Base body styles */
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-body);
-  overflow-x: hidden;
-}
-
-/* Smooth scrolling for anchor links */
+/* Base Canvas */
 html {
-  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
 }
 
-/* Text highlight selection */
+a,
+button {
+  scroll-margin-block: 110px;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 ::selection {
-  background-color: var(--gold);
-  color: var(--forest-dark);
+  background-color: var(--brass);
+  color: var(--bg);
+}
+
+/* Accessibility: Skip Link & Focus Rings */
+.skip-link {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  z-index: 10000;
+  padding: 12px 18px;
+  border-radius: 9999px;
+  background: var(--brass);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  left: 16px;
+  top: 84px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+[data-band="parchment"] :focus-visible {
+  outline: 2px solid var(--ink-dark);
+  outline-offset: 3px;
+}
+
+/* Fluid Type Scale Utilities */
+.type-hero {
+  font-size: var(--t-hero);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.type-h2 {
+  font-size: var(--t-h2);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.type-h3 {
+  font-size: var(--t-h3);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.type-lead {
+  font-size: var(--t-lead);
+  line-height: 1.56;
+}
+
+.t-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
 }
 
 /* ============================================================
-   Glass Navbar & Tactile Editorial Utilities
+   Engine Layering (#gl, #curtain, #cursor, #loader)
+   ============================================================ */
+#gl {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+main,
+footer.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+header.site-header {
+  z-index: 9600;
+}
+
+.gl-on [data-gl],
+.gl-on [data-gl-globe] {
+  background: transparent !important;
+}
+
+html.gl-on .globe-fallback {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+/* Archival Parchment Band seamlessly covers #gl shader */
+[data-band="parchment"] {
+  position: relative;
+  z-index: 3;
+  background-color: var(--parchment);
+  color: var(--ink-dark);
+}
+
+/* Page Transition Curtain */
+#curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.curtain__panel {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, #232B15 0%, #11160B 78%);
+  border-top: 1px solid rgba(214, 169, 79, 0.22);
+  will-change: clip-path, transform;
+}
+
+/* Engraved Boot Loader */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  background: radial-gradient(circle at 72% 30%, #202813 0%, #11160B 70%);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 4vw, 56px);
+  pointer-events: all;
+}
+
+html:not(.js) #loader,
+html:not(.motion) #loader,
+html:not(.has-loader) #loader {
+  display: none !important;
+}
+
+.loader__bar-wrap {
+  width: 100%;
+  height: 1px;
+  background: rgba(242, 236, 220, 0.16);
+  overflow: hidden;
+}
+
+.loader__bar {
+  width: 100%;
+  height: 100%;
+  background: var(--brass);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* Custom Context Cursor Pill (Native Cursor Remains Visible) */
+#cursor {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9200;
+    pointer-events: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: #11160B;
+    color: var(--brass-bright);
+    border: 1px solid rgba(214, 169, 79, 0.65);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translate(18px, 18px) scale(0.8);
+    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  #cursor.is-ready.is-active {
+    opacity: 1;
+    transform: translate(18px, 18px) scale(1);
+  }
+}
+
+/* Split / Reveal Visibility Guard (SSR + Reduced Motion Always Visible) */
+.motion [data-split],
+.motion [data-reveal] {
+  visibility: hidden;
+}
+
+html:not(.js) [data-split],
+html:not(.js) [data-reveal],
+html:not(.motion) [data-split],
+html:not(.motion) [data-reveal] {
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+
+/* Lenis Standard Contract */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ============================================================
+   Editorial Motion & Interactive Surfaces (.draw, .roll, .btn)
    ============================================================ */
 
-.glass-nav {
-  background-color: rgba(33, 39, 17, 0.42);
-  backdrop-filter: blur(20px) saturate(145%);
-  -webkit-backdrop-filter: blur(20px) saturate(145%);
-  border: 1px solid rgba(244, 229, 196, 0.18);
-  box-shadow:
-    0 10px 30px rgba(15, 18, 7, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+/* Animated Underline Rule */
+.draw {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.glass-nav-scrolled {
-  background-color: rgba(29, 34, 15, 0.84);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  border: 1px solid rgba(244, 229, 196, 0.22);
-  box-shadow:
-    0 14px 38px rgba(12, 15, 6, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+.draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-/* Fine tactile grain overlay for editorial surfaces */
-.tactile-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+.draw:hover,
+.draw:focus-visible {
+  transform: translateY(-2px);
+}
+
+.draw:hover::after,
+.draw:focus-visible::after {
+  transform: scaleX(1);
+  height: 2px;
+}
+
+.draw[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Vertical Slot Text Roll without DOM text duplication for screen readers */
+.roll {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.roll__t {
+  grid-area: 1 / 1;
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.roll::after {
+  content: attr(data-label);
+  grid-area: 1 / 1;
+  transform: translateY(115%);
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+  pointer-events: none;
+}
+
+a:hover .roll__t,
+button:hover .roll__t,
+a:focus-visible .roll__t,
+button:focus-visible .roll__t {
+  transform: translateY(-115%);
+}
+
+a:hover .roll::after,
+button:hover .roll::after,
+a:focus-visible .roll::after,
+button:focus-visible .roll::after {
+  transform: translateY(0%);
+}
+
+/* Directional Radial Fill Pill Buttons */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  padding: 0.92rem 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 0.22s cubic-bezier(0.19, 1, 0.22, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    color 0.05s linear,
+    background-color 0.22s ease;
+}
+
+.btn__fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  clip-path: circle(0% at 50% 50%);
+  pointer-events: none;
+}
+
+.btn__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: inherit;
+  transition: color 0.05s linear;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+}
+
+.btn--brass {
+  background: var(--brass);
+  color: #11160B;
+  border: 1px solid var(--brass);
+}
+
+.btn--brass .btn__fill {
+  background: var(--ink);
+}
+
+.btn--brass:hover,
+.btn--brass.is-filled {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #11160B !important;
+}
+
+.btn--brass:hover .btn__label,
+.btn--brass.is-filled .btn__label {
+  color: #11160B !important;
+}
+
+.btn--ghost {
+  background: rgba(242, 236, 220, 0.04);
+  color: var(--ink);
+  border: 1px solid rgba(242, 236, 220, 0.3);
+}
+
+.btn--ghost .btn__fill {
+  background: var(--brass);
+}
+
+.btn--ghost:hover,
+.btn--ghost.is-filled {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: #11160B !important;
+}
+
+.btn--ghost:hover .btn__label,
+.btn--ghost.is-filled .btn__label {
+  color: #11160B !important;
+}
+
+.btn--dark {
+  background: var(--ink-dark);
+  color: var(--ink);
+  border: 1px solid var(--ink-dark);
+}
+
+.btn--dark .btn__fill {
+  background: var(--brass);
+}
+
+.btn--dark:hover,
+.btn--dark.is-filled {
+  background: var(--brass);
+  border-color: var(--ink-dark);
+  color: #11160B !important;
+}
+
+.btn--dark:hover .btn__label,
+.btn--dark.is-filled .btn__label {
+  color: #11160B !important;
+}
+
+/* Header condensation on scroll */
+header.site-header {
+  transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+html.frame-away header.site-header .site-header-bar {
+  background-color: rgba(17, 22, 11, 0.88);
+  border-color: rgba(214, 169, 79, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+/* Horizontal Architectural Marquee */
+@keyframes meridian-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: meridian-marquee 34s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+
+  .draw,
+  .draw::after,
+  .roll__t,
+  .btn,
+  #cursor {
+    transition: none;
+  }
 }

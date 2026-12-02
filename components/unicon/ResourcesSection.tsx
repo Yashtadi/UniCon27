@@ -1,111 +1,134 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { FolderOpen, ShieldCheck, ArrowUpRight, Download } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, BookOpen, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/data/config";
-import {
-  EDITORIAL_EASE,
-  StaggeredHeadline,
-} from "@/components/motion/MotionPrimitives";
 
 export function ResourcesSection() {
-  const bgGuidesHref =
-    siteConfig.resources.backgroundGuidesUrl || "#background-guides-drive";
-  const isBgGuidesExternal = Boolean(siteConfig.resources.backgroundGuidesUrl);
-
-  const equityHref =
-    siteConfig.resources.equityPolicyUrl || "#equity-policy-download";
-  const isEquityExternal = Boolean(siteConfig.resources.equityPolicyUrl);
+  const hasGuides = Boolean(siteConfig.resources.backgroundGuidesUrl);
+  const hasEquity = Boolean(siteConfig.resources.equityPolicyUrl);
 
   return (
-    <section className="relative py-24 px-6 bg-[radial-gradient(ellipse_at_top,_#636B33_0%,_#434A21_55%,_#2C331A_100%)] text-cream overflow-hidden">
-      <div
-        className="absolute inset-0 tactile-grain pointer-events-none z-0"
-        aria-hidden="true"
-      />
+    <section
+      id="resources"
+      aria-labelledby="resources-heading"
+      className="py-20 sm:py-28 px-6 sm:px-10 border-b border-[rgba(242,236,220,0.14)] bg-[rgba(25,32,17,0.42)]"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-5 space-y-3">
+            <span className="font-mono text-xs uppercase tracking-[0.26em] text-[#D6A94F] block">
+              Delegate Repository
+            </span>
+            <h2
+              id="resources-heading"
+              data-split="words"
+              className="type-h2 font-display text-[#F2ECDC]"
+            >
+              Briefings and Conduct
+            </h2>
+            <p className="font-sans text-sm sm:text-base text-[#B9B29F] leading-relaxed max-w-md pt-1">
+              Official background guides and the equity charter govern every
+              council chamber on campus.
+            </p>
+          </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Title Column */}
-        <div className="lg:col-span-5 space-y-4">
-          <span className="text-gold-light font-mono text-xs uppercase tracking-[0.3em] block font-semibold">
-            Preparation Material
-          </span>
-          <StaggeredHeadline
-            text="Delegate Resources"
-            className="font-display text-4xl sm:text-6xl text-cream font-light leading-[1.05]"
-          />
-          <p className="font-body text-cream/90 text-sm sm:text-base leading-relaxed">
-            Access committee background guides, Rules of Procedure, and conduct standards for UniCon 2027.
-          </p>
-        </div>
-
-        {/* Right Horizontal Resource Rows */}
-        <div className="lg:col-span-7 space-y-5">
-          {/* 1. Background Guides (Google Drive Link) */}
-          <motion.div
-            initial={{ opacity: 0, x: 18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-            className="bg-cream-light text-charcoal rounded-3xl p-6 sm:p-8 shadow-[0px_10px_28px_rgba(18,22,9,0.24)] flex flex-col sm:flex-row sm:items-center justify-between gap-6"
-          >
-            <div className="flex items-start gap-4 max-w-md">
-              <div className="w-12 h-12 rounded-2xl bg-forest/15 flex items-center justify-center text-forest-dark shrink-0">
-                <FolderOpen size={22} />
-              </div>
-              <div>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-forest-dark mb-1">
-                  Background Guide
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {/* Background Guides */}
+            <div
+              data-reveal="up"
+              className="rounded-2xl border border-[rgba(242,236,220,0.16)] bg-[rgba(17,22,11,0.58)] p-7 flex flex-col justify-between gap-6"
+            >
+              <div className="space-y-3">
+                <div className="w-10 h-10 rounded-full border border-[rgba(214,169,79,0.4)] flex items-center justify-center text-[#D6A94F]">
+                  <BookOpen size={17} />
+                </div>
+                <h3 className="font-display text-2xl text-[#F2ECDC]">
+                  Background Guides
                 </h3>
-                <p className="font-body text-sm text-charcoal-muted leading-relaxed">
-                  Study guides and research resources for all 6 committees in one shared Drive folder.
+                <p className="font-sans text-sm text-[#B9B29F] leading-relaxed">
+                  Study dossiers, portfolio matrices, and agenda briefs across all
+                  six councils.
                 </p>
               </div>
+
+              {hasGuides ? (
+                <a
+                  href={siteConfig.resources.backgroundGuidesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-fill=""
+                  className="btn btn--brass w-fit"
+                >
+                  <span className="btn__fill" aria-hidden="true" />
+                  <span className="btn__label">
+                    <span>Open Drive Archive</span>
+                    <ArrowUpRight size={14} />
+                  </span>
+                </a>
+              ) : (
+                <Link
+                  href="/posts"
+                  data-fill=""
+                  className="btn btn--ghost w-fit whitespace-nowrap"
+                >
+                  <span className="btn__fill" aria-hidden="true" />
+                  <span className="btn__label">
+                    <span>Read Briefings</span>
+                    <ArrowUpRight size={14} />
+                  </span>
+                </Link>
+              )}
             </div>
 
-            <a
-              href={bgGuidesHref}
-              target={isBgGuidesExternal ? "_blank" : undefined}
-              rel={isBgGuidesExternal ? "noopener noreferrer" : undefined}
-              className="whitespace-nowrap inline-flex items-center justify-center gap-2 bg-gold text-forest-dark font-sans text-xs font-semibold uppercase tracking-wider py-3.5 px-6 rounded-full hover:bg-gold-light hover:-translate-y-0.5 transition-all shadow-sm shrink-0"
+            {/* Equity Policy */}
+            <div
+              data-reveal="up"
+              data-delay="0.08"
+              className="rounded-2xl border border-[rgba(242,236,220,0.16)] bg-[rgba(17,22,11,0.58)] p-7 flex flex-col justify-between gap-6"
             >
-              <span>Open Drive</span>
-              <ArrowUpRight size={14} />
-            </a>
-          </motion.div>
-
-          {/* 2. Equity & Conduct Policy */}
-          <motion.div
-            initial={{ opacity: 0, x: 18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: EDITORIAL_EASE }}
-            className="bg-cream-light text-charcoal rounded-3xl p-6 sm:p-8 shadow-[0px_10px_28px_rgba(18,22,9,0.24)] flex flex-col sm:flex-row sm:items-center justify-between gap-6"
-          >
-            <div className="flex items-start gap-4 max-w-md">
-              <div className="w-12 h-12 rounded-2xl bg-forest/15 flex items-center justify-center text-forest-dark shrink-0">
-                <ShieldCheck size={22} />
-              </div>
-              <div>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-forest-dark mb-1">
-                  Equity &amp; Conduct Policy
+              <div className="space-y-3">
+                <div className="w-10 h-10 rounded-full border border-[rgba(214,169,79,0.4)] flex items-center justify-center text-[#D6A94F]">
+                  <ShieldCheck size={17} />
+                </div>
+                <h3 className="font-display text-2xl text-[#F2ECDC]">
+                  Equity Policy Charter
                 </h3>
-                <p className="font-body text-sm text-charcoal-muted leading-relaxed">
-                  Standards ensuring an inclusive, safe, and respectful environment across all committees.
+                <p className="font-sans text-sm text-[#B9B29F] leading-relaxed">
+                  Standards of parliamentary conduct, zero-tolerance grievance
+                  protocol, and Equity Officer access.
                 </p>
               </div>
-            </div>
 
-            <a
-              href={equityHref}
-              target={isEquityExternal ? "_blank" : undefined}
-              rel={isEquityExternal ? "noopener noreferrer" : undefined}
-              className="whitespace-nowrap inline-flex items-center justify-center gap-2 bg-forest text-cream-light font-sans text-xs font-semibold uppercase tracking-wider py-3.5 px-6 rounded-full hover:bg-forest-dark hover:-translate-y-0.5 transition-all shadow-sm shrink-0"
-            >
-              <Download size={14} />
-              <span>Equity Policy (PDF)</span>
-            </a>
-          </motion.div>
+              {hasEquity ? (
+                <a
+                  href={siteConfig.resources.equityPolicyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-fill=""
+                  className="btn btn--brass w-fit"
+                >
+                  <span className="btn__fill" aria-hidden="true" />
+                  <span className="btn__label">
+                    <span>Read Charter PDF</span>
+                    <ArrowUpRight size={14} />
+                  </span>
+                </a>
+              ) : (
+                <a
+                  href={`mailto:${siteConfig.socials.email}?subject=UniCon%202027%20Equity%20Policy%20Inquiry`}
+                  data-fill=""
+                  className="btn btn--ghost w-fit whitespace-nowrap"
+                >
+                  <span className="btn__fill" aria-hidden="true" />
+                  <span className="btn__label">
+                    <span>Equity Office</span>
+                    <ArrowUpRight size={14} />
+                  </span>
+                </a>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,68 +1,88 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Image from "next/image";
 import { secretariatData } from "@/data/secretariat";
-import {
-  EDITORIAL_EASE,
-  StaggeredHeadline,
-} from "@/components/motion/MotionPrimitives";
 
 export function SecretariatSection() {
   return (
-    <section className="relative py-24 px-6 bg-[radial-gradient(ellipse_at_top,_#636B33_0%,_#434A21_55%,_#2C331A_100%)] text-cream overflow-hidden">
-      {/* Subtle Tactile Grain matching Hero */}
-      <div
-        className="absolute inset-0 tactile-grain pointer-events-none z-0"
-        aria-hidden="true"
-      />
+    <section
+      id="secretariat"
+      data-band="parchment"
+      aria-labelledby="secretariat-heading"
+      className="py-24 sm:py-32 px-6 sm:px-10 border-y border-[rgba(20,25,13,0.14)]"
+    >
+      <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Left Sticky Manifesto */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <div className="flex items-center gap-4">
+            <div
+              data-idle="orbit"
+              data-idle-dur="44"
+              className="w-12 h-12 rounded-full bg-[#14190D] border border-[rgba(20,25,13,0.2)] flex items-center justify-center shrink-0"
+            >
+              <Image
+                src="/images/logos/UniCon.svg"
+                alt=""
+                width={26}
+                height={22}
+                className="w-6 h-6 object-contain"
+              />
+            </div>
+            <span className="font-mono text-xs uppercase tracking-[0.26em] text-[#3E481A] font-medium">
+              Conference Directorate
+            </span>
+          </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-gold-light tracking-[0.35em] font-mono text-xs uppercase block mb-2 font-semibold">
-            Conference Leadership
-          </span>
-          <StaggeredHeadline
-            text="The Secretariat"
-            className="font-display text-4xl sm:text-6xl font-light text-cream mb-4"
-          />
-          <p className="font-body text-cream/90 text-sm sm:text-base leading-relaxed">
-            Coordinating agendas, Executive Board appointments, delegate affairs, and conference operations for UniCon 2027.
+          <h2
+            id="secretariat-heading"
+            data-split="words"
+            className="type-h2 font-display text-[#14190D]"
+          >
+            Six Offices. One Protocol.
+          </h2>
+
+          <p className="font-sans text-base text-[#464D38] leading-relaxed max-w-md">
+            Each office inside the UniCon 2027 Secretariat oversees debate
+            continuity, Executive Board standards, and delegate logistics across
+            both conference days.
+          </p>
+
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#3E481A] border-t border-[rgba(20,25,13,0.16)] pt-4">
+            Individual officeholder announcements release alongside background
+            guides.
           </p>
         </div>
 
-        {/* Secretariat Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {secretariatData.map((member, index) => (
-            <motion.div
-              key={member.initials}
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, delay: index * 0.05, ease: EDITORIAL_EASE }}
-              className="bg-cream-light rounded-2xl p-6 border border-cream/30 shadow-[0px_4px_14px_rgba(18,22,9,0.2)] flex items-center gap-4 hover:-translate-y-0.5 transition-transform duration-200"
+        {/* Right Open Roster Ledger */}
+        <div className="lg:col-span-7 border-t border-[rgba(20,25,13,0.18)] divide-y divide-[rgba(20,25,13,0.18)]">
+          {secretariatData.map((officer, idx) => (
+            <div
+              key={officer.name}
+              data-reveal="up"
+              data-delay={String(idx * 0.04)}
+              className="py-7 sm:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group transition-transform duration-300 hover:translate-x-1.5"
             >
-              {/* Initials Medallion */}
-              <div className="w-14 h-14 rounded-2xl bg-forest text-cream font-display text-lg font-bold flex items-center justify-center shrink-0">
-                {member.initials}
+              <div className="flex items-center gap-5">
+                <span className="t-num w-12 h-12 rounded-full border border-[rgba(20,25,13,0.22)] flex items-center justify-center font-mono text-xs font-medium tracking-wider text-[#14190D] group-hover:border-[#14190D] transition-colors shrink-0">
+                  {officer.initials}
+                </span>
+
+                <div>
+                  <h3 className="font-display text-2xl sm:text-3xl text-[#14190D] leading-tight">
+                    {officer.name}
+                  </h3>
+                  <p className="font-sans text-sm text-[#464D38] mt-1">
+                    {officer.portfolio}
+                  </p>
+                </div>
               </div>
 
-              <div>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-forest font-semibold block">
-                  {member.portfolio}
-                </span>
-                <h3 className="font-display text-xl font-semibold text-forest-dark mt-0.5">
-                  {member.role}
-                </h3>
-              </div>
-            </motion.div>
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#3E481A] sm:text-right">
+                {officer.role}
+              </span>
+            </div>
           ))}
         </div>
-
-        {/* Executive Board Status Note */}
-        <p className="text-center font-mono text-xs uppercase tracking-[0.22em] text-gold-light/95 mt-12">
-          Executive Board &amp; Chair Lineup Releasing Soon
-        </p>
       </div>
     </section>
   );
